@@ -101,4 +101,4 @@ pie_chart = Plot_pie(df, 'category')
 pie_chart = Plot_pie(df.lazy(), 'category')
 ```
 
-For detailed documentation on each function and its parameters, please refer to the API Reference. The API Reference is generated from the docstrings in the source code.
+For detailed documentation on each function and its parameters, please refer to the API Reference. The API Reference is generated from the docstrings in the source code, and the examples are shown with the interactive figures they make.

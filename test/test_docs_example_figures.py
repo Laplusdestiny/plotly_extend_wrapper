@@ -102,3 +102,9 @@ def test_only_the_broken_example_is_reported(build):
     assert "index.rst" in lines[0]
     assert "example of broken failed" in lines[0]
     assert "NameError: name 'undefined_name' is not defined" in lines[0]
+
+
+def test_wide_figures_can_be_scrolled_on_narrow_screens(build):
+    html, _ = build
+    wrappers = re.findall(r'<div class="example-figure" style="overflow-x: auto">', html)
+    assert len(wrappers) == 2

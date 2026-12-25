@@ -70,6 +70,8 @@ def embed_figures(app, doctree):
             include_plotlyjs="cdn" if count == 1 else False,
             div_id=f"example-{name}-{count}",
         )
+        # Figures with a fixed width can be wider than the page
+        html = f'<div class="example-figure" style="overflow-x: auto">{html}</div>'
         block.parent.insert(block.parent.index(block) + 1, nodes.raw("", html, format="html"))
 
 

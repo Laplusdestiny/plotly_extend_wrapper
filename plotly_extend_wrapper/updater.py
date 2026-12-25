@@ -34,7 +34,7 @@ class Update_plotly_object:
             yaxis_title="Sales",
             secondary_yaxis_title="Temperature",
             legend_position="h",
-            height=400,
+            height=500,
             width=700,
         )
         fig = updater()
