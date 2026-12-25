@@ -10,6 +10,7 @@ from plotly_extend_wrapper.wrapper import (
     Plot_surface
 )
 from plotly import graph_objects as go
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -372,6 +373,25 @@ def test_PlotSurface_with_smoothing():
     )
 
     assert isinstance(surface, go.Figure)
+
+
+@pytest.mark.parametrize("smoothing", [False, True])
+def test_PlotSurface_axis_titles_match_data(smoothing):
+    # The value ranges of x (0 - 4) and y (100 - 109) do not overlap, so the
+    # column drawn on each axis can be identified from the plotted values.
+    xs, ys = np.meshgrid(np.arange(5), np.arange(100, 110))
+    df = pd.DataFrame({"col_x": xs.ravel(), "col_y": ys.ravel()})
+    df["col_z"] = df["col_x"] + df["col_y"]
+
+    fig = Plot_surface(df, "col_x", "col_y", "col_z", smoothing=smoothing)
+
+    def plotted_column(values):
+        return "col_x" if np.max(values) < 100 else "col_y"
+
+    trace, scene = fig.data[0], fig.layout.scene
+    assert scene.xaxis.title.text == plotted_column(trace.x)
+    assert scene.yaxis.title.text == plotted_column(trace.y)
+    assert scene.zaxis.title.text == "col_z"
 
 
 def test_PlotSurface_with_all_options():

@@ -612,7 +612,8 @@ def Plot_surface(
     - If ``smoothing=True``, data is interpolated on a
       ``smooth_point_num`` x ``smooth_point_num`` grid by cubic interpolation
       (:func:`scipy.interpolate.griddata`). Points outside the data range are
-      filled with 0.
+      filled with 0. The ``x`` column is shown on the horizontal axis and the
+      ``y`` column on the depth axis.
 
     Parameters
     ----------
@@ -676,6 +677,7 @@ def Plot_surface(
         Y = df[y].values
         Z = df[z].values
         X, Y, Z = smooth_df(X, Y, Z, smooth_point_num)
+        xaxis_title, yaxis_title = x, y
     else:
         pivot_df = pd.pivot_table(
             df, index=x, columns=y, values=z, fill_value=fill_value
@@ -684,13 +686,15 @@ def Plot_surface(
         X = pivot_df.columns.values
         Y = pivot_df.index.values
         Z = pivot_df.values
+        # The columns of the pivot table (``y``) are drawn on the x-axis
+        xaxis_title, yaxis_title = y, x
 
     data = [go.Surface(x=X, y=Y, z=Z, **kwargs)]
     layout = go.Layout(
         title=title,
         scene=dict(
-            xaxis=dict(title=y),  # need to be replaced
-            yaxis=dict(title=x),
+            xaxis=dict(title=xaxis_title),
+            yaxis=dict(title=yaxis_title),
             zaxis=dict(title=z),
         ),
         height=height,

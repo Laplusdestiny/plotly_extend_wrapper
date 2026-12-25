@@ -1,6 +1,6 @@
 [project]
 name = "plotly-extend-wrapper"
-version = "1.6.0"
+version = "1.5.1"
 authors = [{ name = "Laplusdestiny", email = "prayonshootingstars@gmail.com" }]
 dependencies = [
     "plotly>=6.1.0",
