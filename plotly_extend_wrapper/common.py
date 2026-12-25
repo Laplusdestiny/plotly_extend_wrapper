@@ -28,8 +28,11 @@ def check_directory(file_path):
 
         from plotly_extend_wrapper import check_directory
 
+        # "output/graphs" is created if it does not exist
         output_path = check_directory("output/graphs/line.html")
-        fig.write_html(output_path)
+
+        # Any figure can be saved to the path
+        # fig.write_html(output_path)
     """
     file_path = Path(file_path)
     if not file_path.suffix:

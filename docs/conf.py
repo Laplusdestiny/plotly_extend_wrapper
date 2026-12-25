@@ -16,6 +16,8 @@ from pathlib import Path
 
 # Make the package importable for autodoc without installing it
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# Local Sphinx extensions
+sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 # Single source of truth for the version is pyproject.toml
 _pyproject = (Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8")
@@ -31,6 +33,7 @@ extensions = [
     'sphinx.ext.autosummary',
     'sphinx.ext.napoleon',
     'sphinx.ext.viewcode',
+    'example_figures',  # docs/_ext/example_figures.py
 ]
 
 # -- API reference (generated from docstrings) -------------------------------
@@ -52,7 +55,7 @@ napoleon_numpy_docstring = True
 napoleon_use_rtype = False
 
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ['_build', 'superpowers', 'Thumbs.db', '.DS_Store']
 source_suffix = {
     '.rst': 'restructuredtext',
     '.txt': 'markdown',

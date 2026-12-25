@@ -542,8 +542,10 @@ def Plot_bubble_chart_with_line(
     --------
     .. code-block:: python
 
+        import pandas as pd
         from plotly_extend_wrapper import Plot_bubble_chart, Plot_bubble_chart_with_line
 
+        df = pd.DataFrame({"x": [1, 1, 2, 2, 2], "y": [1, 1, 2, 3, 3]})
         bubble = Plot_bubble_chart(df, x="x", y="y")
         fig = Plot_bubble_chart_with_line(
             bubble(),

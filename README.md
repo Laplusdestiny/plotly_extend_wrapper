@@ -71,6 +71,7 @@ updater.write_image("output/line.png")
 The [documentation](https://laplusdestiny.github.io/plotly_extend_wrapper/) is built with Sphinx and deployed to GitHub Pages on every push to `main`.
 Pull requests are checked by building the documentation (warnings are treated as errors).
 The API Reference is generated from the docstrings (numpy style) in the source code by `sphinx.ext.autodoc`, so update the docstrings when you change the API.
+The Python examples in the docstrings are executed when the documentation is built, and the figure assigned to `fig` is shown below the example (`docs/_ext/example_figures.py`). Write examples that run on their own.
 New public functions / classes also need to be added to the overview tables in `docs/source/introduction.md` (checked by `test/test_docs.py`).
 
 ``` bash
