@@ -18,8 +18,14 @@ class Update_plotly_object:
     --------
     .. code-block:: python
 
-        from plotly_extend_wrapper import Plot_line, Update_plotly_object, check_directory
+        import pandas as pd
+        from plotly_extend_wrapper import Plot_line, Update_plotly_object
 
+        df = pd.DataFrame({
+            "date": pd.date_range("2024-01-01", periods=48, freq="h"),
+            "sales": range(48),
+            "temperature": [i % 24 for i in range(48)],
+        })
         fig = Plot_line(df, x="date", y=["sales"], secondary_y=["temperature"])
 
         updater = Update_plotly_object(fig)
@@ -28,11 +34,13 @@ class Update_plotly_object:
             yaxis_title="Sales",
             secondary_yaxis_title="Temperature",
             legend_position="h",
-            height=500,
-            width=900,
+            height=400,
+            width=700,
         )
-        updater.write_image(check_directory("output/line.png"))
         fig = updater()
+
+        # Export as an image (requires Google Chrome / Chromium)
+        # updater.write_image("line.png")
     """
 
     def __init__(self, po):
